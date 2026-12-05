@@ -2,6 +2,9 @@ param([Parameter(ValueFromRemainingArguments=$true)][string[]]$AppArguments)
 $ErrorActionPreference = 'Stop'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $entry = Join-Path $PSScriptRoot 'launch.pyw'
+$mode = 'legacy'
+if ($AppArguments.Count -gt 0 -and $AppArguments[0] -in 'v2','replay') { $mode = $AppArguments[0] }
+$desktop = ($AppArguments.Count -eq 0 -or ($AppArguments.Count -eq 1 -and $mode -eq 'v2'))
 $candidates = [System.Collections.Generic.List[string]]::new()
 if ($env:EIS_PYTHON) { $candidates.Add($env:EIS_PYTHON) }
 $candidates.Add((Join-Path $PSScriptRoot '.venv\Scripts\python.exe'))
@@ -25,17 +28,19 @@ if ($py) {
 foreach ($candidate in ($candidates | Select-Object -Unique)) {
     if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
     try {
-        & $candidate -B $entry --check 2>&1 | Out-Null
+        & $candidate -B $entry --check $mode 2>&1 | Out-Null
         if ($LASTEXITCODE -ne 0) { continue }
     } catch { continue }
-    if ($AppArguments.Count -gt 0) {
+    if (-not $desktop) {
         $ErrorActionPreference = 'Continue'
         & $candidate -B $entry @AppArguments
         exit $LASTEXITCODE
     }
     $windowless = Join-Path (Split-Path $candidate) 'pythonw.exe'
     if (-not (Test-Path -LiteralPath $windowless)) { $windowless = $candidate }
-    Start-Process -FilePath $windowless -ArgumentList @('-B',('"' + $entry + '"')) -WindowStyle Hidden
+    $launchArguments = @('-B',('"' + $entry + '"'))
+    if ($AppArguments.Count -gt 0) { $launchArguments += @($AppArguments) }
+    Start-Process -FilePath $windowless -ArgumentList $launchArguments -WindowStyle Hidden
     exit 0
 }
 Write-Host 'A compatible Python environment was not found. See 03_Bin/README.md.'
