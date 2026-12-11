@@ -1,16 +1,16 @@
 Geometry_series,Material,Parameter,Device,Unit,Fitted_value
-Hydrogel-Au overlap length,ICH,rho_i,,ohm m,1.0000038969443989e-06
-Hydrogel-Au overlap length,ICH,rct_overlap,,ohm m^2,0.18047664875252398
-Hydrogel-Au overlap length,ICH,cdl_overlap,,F/m^2,0.000198792516600617
-Hydrogel-Au overlap length,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.7096675838514075
-Hydrogel-Au overlap length,ICH,rt_tip,,ohm m^2,6.895890650531881e-05
-Hydrogel-Au overlap length,ICH,qt_tip,,S s^n/m^2,0.1660569874634573
-Hydrogel-Au overlap length,ICH,nt_tip,,dimensionless,0.9480756860493434
-Hydrogel-Au overlap length,ICH,warburg_tip,,ohm m^2 s^-1/2,0.00010292181846126324
-Hydrogel-Au overlap length,ICH,Rs,Device1,ohm,1.3546755819860873e-06
-Hydrogel-Au overlap length,ICH,Rs,Device2,ohm,1.0035192061921801e-06
-Hydrogel-Au overlap length,ICH,Rs,Device3,ohm,1.0856862402514541e-06
-Hydrogel-Au overlap length,ICH,Rs,Device4,ohm,2.7310622226213583e-06
+Hydrogel-Au overlap length,ICH,rho_i,,ohm m,0.4508935635686392
+Hydrogel-Au overlap length,ICH,rct_overlap,,ohm m^2,0.17852538551924513
+Hydrogel-Au overlap length,ICH,cdl_overlap,,F/m^2,0.00020447793293328865
+Hydrogel-Au overlap length,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.6991415074450974
+Hydrogel-Au overlap length,ICH,rt_tip,,ohm m^2,7.251050076214858e-05
+Hydrogel-Au overlap length,ICH,qt_tip,,S s^n/m^2,0.1892191362736915
+Hydrogel-Au overlap length,ICH,nt_tip,,dimensionless,0.9366984426502372
+Hydrogel-Au overlap length,ICH,warburg_tip,,ohm m^2 s^-1/2,0.00010842692390850856
+Hydrogel-Au overlap length,ICH,Rs,Device1,ohm,282835.15414583904
+Hydrogel-Au overlap length,ICH,Rs,Device2,ohm,282823.12599214405
+Hydrogel-Au overlap length,ICH,Rs,Device3,ohm,282802.03749815736
+Hydrogel-Au overlap length,ICH,Rs,Device4,ohm,282775.7450629748
 Hydrogel-Au overlap length,ap-DCH,rho_i,,ohm m,0.007838424839628672
 Hydrogel-Au overlap length,ap-DCH,rct_overlap,,ohm m^2,0.0296407643619724
 Hydrogel-Au overlap length,ap-DCH,cdl_overlap,,F/m^2,1.9961716498328486e-05
@@ -45,22 +45,22 @@ Hydrogel-Au overlap length,DCH,Rs,Device1,ohm,206.3433687723923
 Hydrogel-Au overlap length,DCH,Rs,Device2,ohm,192.98377516398054
 Hydrogel-Au overlap length,DCH,Rs,Device3,ohm,195.57425111822772
 Hydrogel-Au overlap length,DCH,Rs,Device4,ohm,179.69606291560387
-Hydrogel length,ICH,rho_i,,ohm m,1.0000000000097527e-06
-Hydrogel length,ICH,rct_overlap,,ohm m^2,0.07475646228151106
-Hydrogel length,ICH,cdl_overlap,,F/m^2,7.295665064940332e-05
-Hydrogel length,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.23655586128380254
-Hydrogel length,ICH,rt_tip,,ohm m^2,0.0003109400337491658
-Hydrogel length,ICH,qt_tip,,S s^n/m^2,926.4023621970159
-Hydrogel length,ICH,nt_tip,,dimensionless,0.9999954003954922
-Hydrogel length,ICH,warburg_tip,,ohm m^2 s^-1/2,0.00061536436345251
-Hydrogel length,ICH,bulk_pol_r_ref,,ohm,523693.0453033599
-Hydrogel length,ICH,bulk_pol_tau_ref,,s,3.2970936599154195e-05
-Hydrogel length,ICH,bulk_pol_geometry_exponent,,dimensionless,2.7577665563401434
-Hydrogel length,ICH,bulk_pol_alpha,,dimensionless,0.7762245532973063
-Hydrogel length,ICH,Rs,Device1,ohm,10179.189001610686
-Hydrogel length,ICH,Rs,Device2,ohm,7527.261272489027
-Hydrogel length,ICH,Rs,Device3,ohm,10014.51129750976
-Hydrogel length,ICH,Rs,Device4,ohm,7355.724185512174
+Hydrogel length,ICH,rho_i,,ohm m,0.2653601808369355
+Hydrogel length,ICH,rct_overlap,,ohm m^2,0.06411489141211132
+Hydrogel length,ICH,cdl_overlap,,F/m^2,0.00012741317363014593
+Hydrogel length,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.23304716918222537
+Hydrogel length,ICH,rt_tip,,ohm m^2,0.00031710822236429264
+Hydrogel length,ICH,qt_tip,,S s^n/m^2,929.5333058216937
+Hydrogel length,ICH,nt_tip,,dimensionless,0.9999999935452475
+Hydrogel length,ICH,warburg_tip,,ohm m^2 s^-1/2,0.0006103693698042345
+Hydrogel length,ICH,bulk_pol_r_ref,,ohm,517369.17477735865
+Hydrogel length,ICH,bulk_pol_tau_ref,,s,3.3567642554558076e-05
+Hydrogel length,ICH,bulk_pol_geometry_exponent,,dimensionless,2.7676527260672525
+Hydrogel length,ICH,bulk_pol_alpha,,dimensionless,0.7863793310407424
+Hydrogel length,ICH,Rs,Device1,ohm,755096.3791458908
+Hydrogel length,ICH,Rs,Device2,ohm,703753.079869816
+Hydrogel length,ICH,Rs,Device3,ohm,754510.9460022447
+Hydrogel length,ICH,Rs,Device4,ohm,703409.0366148162
 Hydrogel length,ap-DCH,rho_i,,ohm m,0.04288418294332746
 Hydrogel length,ap-DCH,rct_overlap,,ohm m^2,0.0065265176920643615
 Hydrogel length,ap-DCH,cdl_overlap,,F/m^2,0.0020559696774201963
@@ -99,22 +99,22 @@ Hydrogel length,DCH,Rs,Device1,ohm,27.717656725828842
 Hydrogel length,DCH,Rs,Device2,ohm,40.53799564921094
 Hydrogel length,DCH,Rs,Device3,ohm,0.2524158780834823
 Hydrogel length,DCH,Rs,Device4,ohm,5.629832525783083
-Normalized hydrogel interconnect area,ICH,rho_i,,ohm m,1.0000000001067223e-06
-Normalized hydrogel interconnect area,ICH,rct_overlap,,ohm m^2,0.06444550336114585
-Normalized hydrogel interconnect area,ICH,cdl_overlap,,F/m^2,0.0005553302991593665
-Normalized hydrogel interconnect area,ICH,warburg_overlap,,ohm m^2 s^-1/2,1.8358936480103278
-Normalized hydrogel interconnect area,ICH,rt_tip,,ohm m^2,0.035993198234112296
-Normalized hydrogel interconnect area,ICH,qt_tip,,S s^n/m^2,25.996885717695424
-Normalized hydrogel interconnect area,ICH,nt_tip,,dimensionless,0.9656516939283101
-Normalized hydrogel interconnect area,ICH,warburg_tip,,ohm m^2 s^-1/2,0.053043085816757186
-Normalized hydrogel interconnect area,ICH,bulk_pol_r_ref,,ohm,376803.2437598519
-Normalized hydrogel interconnect area,ICH,bulk_pol_tau_ref,,s,6.485157349191754e-07
-Normalized hydrogel interconnect area,ICH,bulk_pol_geometry_exponent,,dimensionless,1.654255842720737
-Normalized hydrogel interconnect area,ICH,bulk_pol_alpha,,dimensionless,0.884580429529988
-Normalized hydrogel interconnect area,ICH,Rs,Device1,ohm,17971.05586703749
-Normalized hydrogel interconnect area,ICH,Rs,Device2,ohm,17458.20237203014
-Normalized hydrogel interconnect area,ICH,Rs,Device3,ohm,9.138995577135099e-06
-Normalized hydrogel interconnect area,ICH,Rs,Device4,ohm,1.20079883167879e-06
+Normalized hydrogel interconnect area,ICH,rho_i,,ohm m,0.15422602600269508
+Normalized hydrogel interconnect area,ICH,rct_overlap,,ohm m^2,0.0601068203512652
+Normalized hydrogel interconnect area,ICH,cdl_overlap,,F/m^2,0.0006134337985605174
+Normalized hydrogel interconnect area,ICH,warburg_overlap,,ohm m^2 s^-1/2,1.7577200066886358
+Normalized hydrogel interconnect area,ICH,rt_tip,,ohm m^2,0.03617739459032423
+Normalized hydrogel interconnect area,ICH,qt_tip,,S s^n/m^2,26.001974098357632
+Normalized hydrogel interconnect area,ICH,nt_tip,,dimensionless,0.9654693605456272
+Normalized hydrogel interconnect area,ICH,warburg_tip,,ohm m^2 s^-1/2,0.05290454831287586
+Normalized hydrogel interconnect area,ICH,bulk_pol_r_ref,,ohm,360402.14674413216
+Normalized hydrogel interconnect area,ICH,bulk_pol_tau_ref,,s,6.355586961072958e-07
+Normalized hydrogel interconnect area,ICH,bulk_pol_geometry_exponent,,dimensionless,1.7039003305815814
+Normalized hydrogel interconnect area,ICH,bulk_pol_alpha,,dimensionless,0.8744061679760312
+Normalized hydrogel interconnect area,ICH,Rs,Device1,ohm,580535.777318722
+Normalized hydrogel interconnect area,ICH,Rs,Device2,ohm,580740.628094551
+Normalized hydrogel interconnect area,ICH,Rs,Device3,ohm,540132.7570438472
+Normalized hydrogel interconnect area,ICH,Rs,Device4,ohm,539293.437937887
 Normalized hydrogel interconnect area,ap-DCH,rho_i,,ohm m,0.007754549157257674
 Normalized hydrogel interconnect area,ap-DCH,rct_overlap,,ohm m^2,0.09527894836599136
 Normalized hydrogel interconnect area,ap-DCH,cdl_overlap,,F/m^2,1.1920912890314528e-05
@@ -153,18 +153,18 @@ Normalized hydrogel interconnect area,DCH,Rs,Device1,ohm,0.00017689826003796093
 Normalized hydrogel interconnect area,DCH,Rs,Device2,ohm,68.07450750364201
 Normalized hydrogel interconnect area,DCH,Rs,Device3,ohm,57.31177835625154
 Normalized hydrogel interconnect area,DCH,Rs,Device4,ohm,16.84559515250665
-Exposed tip width,ICH,rho_i,,ohm m,1.0000000000006808e-06
-Exposed tip width,ICH,rct_overlap,,ohm m^2,0.18137996391851172
-Exposed tip width,ICH,cdl_overlap,,F/m^2,0.00015028982714237189
-Exposed tip width,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.5996419079102586
-Exposed tip width,ICH,rt_tip,,ohm m^2,5.572300949226708e-05
-Exposed tip width,ICH,qt_tip,,S s^n/m^2,0.12537307111115428
-Exposed tip width,ICH,nt_tip,,dimensionless,0.9633459435407369
-Exposed tip width,ICH,warburg_tip,,ohm m^2 s^-1/2,0.0001610760875803017
-Exposed tip width,ICH,Rs,Device1,ohm,14.86534416296798
-Exposed tip width,ICH,Rs,Device2,ohm,1.000000000004285e-06
-Exposed tip width,ICH,Rs,Device3,ohm,1.0000000000000254e-06
-Exposed tip width,ICH,Rs,Device4,ohm,3.3298810107343975e-06
+Exposed tip width,ICH,rho_i,,ohm m,0.3613724928634841
+Exposed tip width,ICH,rct_overlap,,ohm m^2,0.17052576318220308
+Exposed tip width,ICH,cdl_overlap,,F/m^2,6.815931097776522e-05
+Exposed tip width,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.6634756435560806
+Exposed tip width,ICH,rt_tip,,ohm m^2,6.310294584170497e-05
+Exposed tip width,ICH,qt_tip,,S s^n/m^2,0.02785039067413137
+Exposed tip width,ICH,nt_tip,,dimensionless,0.9999999999935221
+Exposed tip width,ICH,warburg_tip,,ohm m^2 s^-1/2,9.712363846964652e-05
+Exposed tip width,ICH,Rs,Device1,ohm,232416.62966790074
+Exposed tip width,ICH,Rs,Device2,ohm,229526.9034351043
+Exposed tip width,ICH,Rs,Device3,ohm,228163.50523214057
+Exposed tip width,ICH,Rs,Device4,ohm,234564.6214567576
 Exposed tip width,ap-DCH,rho_i,,ohm m,0.005481148123228627
 Exposed tip width,ap-DCH,rct_overlap,,ohm m^2,0.023981706631501076
 Exposed tip width,ap-DCH,cdl_overlap,,F/m^2,8.503497358698564e-06

@@ -45,22 +45,22 @@ Hydrogel-Au overlap length,DCH,Rs,Device1,ohm,,1e-06,100000000.0,false,not archi
 Hydrogel-Au overlap length,DCH,Rs,Device2,ohm,,1e-06,100000000.0,false,not archived for selected candidate
 Hydrogel-Au overlap length,DCH,Rs,Device3,ohm,,1e-06,100000000.0,false,not archived for selected candidate
 Hydrogel-Au overlap length,DCH,Rs,Device4,ohm,,1e-06,100000000.0,false,not archived for selected candidate
-Hydrogel length,ICH,rho_i,,ohm m,1.0000031233199743e-06,1e-06,100000.0,false,project setting
-Hydrogel length,ICH,rct_overlap,,ohm m^2,0.18047664875252398,0.06015888291750799,0.5414299462575719,false,project setting
-Hydrogel length,ICH,cdl_overlap,,F/m^2,0.000198792516600617,6.626417220020567e-05,0.000596377549801851,false,project setting
-Hydrogel length,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.7096675838514075,0.2365558612838025,2.1290027515542223,false,project setting
-Hydrogel length,ICH,rt_tip,,ohm m^2,0.0005642084452729131,1e-09,10000.0,false,project setting
-Hydrogel length,ICH,qt_tip,,S s^n/m^2,1745.2348631036436,1e-10,10000000.0,false,project setting
-Hydrogel length,ICH,nt_tip,,dimensionless,0.999999999997336,0.05,1.0,false,project setting
-Hydrogel length,ICH,warburg_tip,,ohm m^2 s^-1/2,0.0002953093817046351,1e-10,1000000.0,false,project setting
-Hydrogel length,ICH,bulk_pol_r_ref,,ohm,422667.1131308079,10.0,1000000000.0,false,project setting
-Hydrogel length,ICH,bulk_pol_tau_ref,,s,2.6841020175873175e-05,1e-09,1000.0,false,project setting
-Hydrogel length,ICH,bulk_pol_geometry_exponent,,dimensionless,2.869866833662092,0.2,4.0,false,project setting
-Hydrogel length,ICH,bulk_pol_alpha,,dimensionless,0.7533146156950921,0.2,1.0,false,project setting
-Hydrogel length,ICH,Rs,Device1,ohm,9133.487854544235,1e-06,100000000.0,false,project setting
-Hydrogel length,ICH,Rs,Device2,ohm,6482.299101285282,1e-06,100000000.0,false,project setting
-Hydrogel length,ICH,Rs,Device3,ohm,8968.771815994396,1e-06,100000000.0,false,project setting
-Hydrogel length,ICH,Rs,Device4,ohm,6303.448695068036,1e-06,100000000.0,false,project setting
+Hydrogel length,ICH,rho_i,,ohm m,0.286300821568825,1e-06,100000.0,false,project setting
+Hydrogel length,ICH,rct_overlap,,ohm m^2,0.17852538551924513,0.059508461839748374,0.5355761565577354,false,project setting
+Hydrogel length,ICH,cdl_overlap,,F/m^2,0.00020447793293328865,6.815931097776288e-05,0.0006134337987998659,false,project setting
+Hydrogel length,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.6991415074450974,0.2330471691483658,2.097424522335292,false,project setting
+Hydrogel length,ICH,rt_tip,,ohm m^2,0.00048468504430542055,1e-09,10000.0,false,project setting
+Hydrogel length,ICH,qt_tip,,S s^n/m^2,1678.2329715743806,1e-10,10000000.0,false,project setting
+Hydrogel length,ICH,nt_tip,,dimensionless,0.999999999462556,0.05,1.0,false,project setting
+Hydrogel length,ICH,warburg_tip,,ohm m^2 s^-1/2,0.00035873949262019454,1e-10,1000000.0,false,project setting
+Hydrogel length,ICH,bulk_pol_r_ref,,ohm,373906.00350632216,10.0,1000000000.0,false,project setting
+Hydrogel length,ICH,bulk_pol_tau_ref,,s,3.433280932289692e-05,1e-09,1000.0,false,project setting
+Hydrogel length,ICH,bulk_pol_geometry_exponent,,dimensionless,3.0565375430682575,0.2,4.0,false,project setting
+Hydrogel length,ICH,bulk_pol_alpha,,dimensionless,0.7852199500149097,0.2,1.0,false,project setting
+Hydrogel length,ICH,Rs,Device1,ohm,729015.5968179675,1e-06,100000000.0,false,project setting
+Hydrogel length,ICH,Rs,Device2,ohm,677282.7835093276,1e-06,100000000.0,false,project setting
+Hydrogel length,ICH,Rs,Device3,ohm,728442.4880633563,1e-06,100000000.0,false,project setting
+Hydrogel length,ICH,Rs,Device4,ohm,676991.6361408294,1e-06,100000000.0,false,project setting
 Hydrogel length,ap-DCH,rho_i,,ohm m,,0.016666666666666666,10.0,false,not archived for selected candidate
 Hydrogel length,ap-DCH,rct_overlap,,ohm m^2,,1e-09,10000.0,false,not archived for selected candidate
 Hydrogel length,ap-DCH,cdl_overlap,,F/m^2,,1e-08,1000.0,false,not archived for selected candidate
@@ -99,22 +99,22 @@ Hydrogel length,DCH,Rs,Device1,ohm,1.0095311618400598e-06,1e-06,100000000.0,fals
 Hydrogel length,DCH,Rs,Device2,ohm,4.26124008825067e-06,1e-06,100000000.0,false,project setting
 Hydrogel length,DCH,Rs,Device3,ohm,1.5924964539668065e-06,1e-06,100000000.0,false,project setting
 Hydrogel length,DCH,Rs,Device4,ohm,1.0949289494329187e-06,1e-06,100000000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,rho_i,,ohm m,0.007282073860497501,1e-06,100000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,rct_overlap,,ohm m^2,0.18047664875252398,0.06015888291750799,0.5414299462575719,false,project setting
-Normalized hydrogel interconnect area,ICH,cdl_overlap,,F/m^2,0.000198792516600617,6.626417220020567e-05,0.000596377549801851,false,project setting
-Normalized hydrogel interconnect area,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.7096675838514075,0.2365558612838025,2.1290027515542223,false,project setting
-Normalized hydrogel interconnect area,ICH,rt_tip,,ohm m^2,0.001980496742872992,1e-09,10000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,qt_tip,,S s^n/m^2,20.150962097801315,1e-10,10000000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,nt_tip,,dimensionless,0.999999999837381,0.05,1.0,false,project setting
-Normalized hydrogel interconnect area,ICH,warburg_tip,,ohm m^2 s^-1/2,0.059448047097113425,1e-10,1000000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,bulk_pol_r_ref,,ohm,289221.30028844683,10.0,1000000000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,bulk_pol_tau_ref,,s,4.897876790980555e-07,1e-09,1000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,bulk_pol_geometry_exponent,,dimensionless,1.8206188425678538,0.2,4.0,false,project setting
-Normalized hydrogel interconnect area,ICH,bulk_pol_alpha,,dimensionless,0.9937989797838641,0.2,1.0,false,project setting
-Normalized hydrogel interconnect area,ICH,Rs,Device1,ohm,18132.12992909407,1e-06,100000000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,Rs,Device2,ohm,17732.731953683364,1e-06,100000000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,Rs,Device3,ohm,4.769884629038741e-06,1e-06,100000000.0,false,project setting
-Normalized hydrogel interconnect area,ICH,Rs,Device4,ohm,1.0484194644801716e-06,1e-06,100000000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,rho_i,,ohm m,0.17327023623745844,1e-06,100000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,rct_overlap,,ohm m^2,0.17852538551924513,0.059508461839748374,0.5355761565577354,false,project setting
+Normalized hydrogel interconnect area,ICH,cdl_overlap,,F/m^2,0.00020447793293328865,6.815931097776288e-05,0.0006134337987998659,false,project setting
+Normalized hydrogel interconnect area,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.6991415074450974,0.2330471691483658,2.097424522335292,false,project setting
+Normalized hydrogel interconnect area,ICH,rt_tip,,ohm m^2,0.0007982956373223325,1e-09,10000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,qt_tip,,S s^n/m^2,20.068040330064456,1e-10,10000000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,nt_tip,,dimensionless,0.9999999999047207,0.05,1.0,false,project setting
+Normalized hydrogel interconnect area,ICH,warburg_tip,,ohm m^2 s^-1/2,0.060236277142156305,1e-10,1000000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,bulk_pol_r_ref,,ohm,254368.87980451487,10.0,1000000000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,bulk_pol_tau_ref,,s,5.011452354321769e-07,1e-09,1000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,bulk_pol_geometry_exponent,,dimensionless,1.9970032326006761,0.2,4.0,false,project setting
+Normalized hydrogel interconnect area,ICH,bulk_pol_alpha,,dimensionless,0.999999999994204,0.2,1.0,false,project setting
+Normalized hydrogel interconnect area,ICH,Rs,Device1,ohm,563300.708829254,1e-06,100000000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,Rs,Device2,ohm,563532.981387743,1e-06,100000000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,Rs,Device3,ohm,522589.71643048804,1e-06,100000000.0,false,project setting
+Normalized hydrogel interconnect area,ICH,Rs,Device4,ohm,521669.0932516402,1e-06,100000000.0,false,project setting
 Normalized hydrogel interconnect area,ap-DCH,rho_i,,ohm m,,1e-06,100000.0,false,not archived for selected candidate
 Normalized hydrogel interconnect area,ap-DCH,rct_overlap,,ohm m^2,,1e-09,10000.0,false,not archived for selected candidate
 Normalized hydrogel interconnect area,ap-DCH,cdl_overlap,,F/m^2,,1e-08,1000.0,false,not archived for selected candidate
@@ -153,18 +153,18 @@ Normalized hydrogel interconnect area,DCH,Rs,Device1,ohm,,1e-06,100000000.0,fals
 Normalized hydrogel interconnect area,DCH,Rs,Device2,ohm,,1e-06,100000000.0,false,not archived for selected candidate
 Normalized hydrogel interconnect area,DCH,Rs,Device3,ohm,,1e-06,100000000.0,false,not archived for selected candidate
 Normalized hydrogel interconnect area,DCH,Rs,Device4,ohm,,1e-06,100000000.0,false,not archived for selected candidate
-Exposed tip width,ICH,rho_i,,ohm m,1.000003459463304e-06,1e-06,100000.0,false,project setting
-Exposed tip width,ICH,rct_overlap,,ohm m^2,0.18047664875252398,0.06015888291750799,0.5414299462575719,false,project setting
-Exposed tip width,ICH,cdl_overlap,,F/m^2,0.000198792516600617,6.626417220020567e-05,0.000596377549801851,false,project setting
-Exposed tip width,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.7096675838514075,0.2365558612838025,2.1290027515542223,false,project setting
-Exposed tip width,ICH,rt_tip,,ohm m^2,6.534016181552198e-05,1e-09,10000.0,false,project setting
-Exposed tip width,ICH,qt_tip,,S s^n/m^2,0.0961733568639266,1e-10,10000000.0,false,project setting
-Exposed tip width,ICH,nt_tip,,dimensionless,0.9736756365476404,0.05,1.0,false,project setting
-Exposed tip width,ICH,warburg_tip,,ohm m^2 s^-1/2,6.902276823139215e-05,1e-10,1000000.0,false,project setting
-Exposed tip width,ICH,Rs,Device1,ohm,48.286648030124006,1e-06,100000000.0,false,project setting
-Exposed tip width,ICH,Rs,Device2,ohm,2.4594494499338583e-06,1e-06,100000000.0,false,project setting
-Exposed tip width,ICH,Rs,Device3,ohm,1.9169131698438185e-06,1e-06,100000000.0,false,project setting
-Exposed tip width,ICH,Rs,Device4,ohm,28.73435296421262,1e-06,100000000.0,false,project setting
+Exposed tip width,ICH,rho_i,,ohm m,0.32800548690971165,1e-06,100000.0,false,project setting
+Exposed tip width,ICH,rct_overlap,,ohm m^2,0.17852538551924513,0.059508461839748374,0.5355761565577354,false,project setting
+Exposed tip width,ICH,cdl_overlap,,F/m^2,0.00020447793293328865,6.815931097776288e-05,0.0006134337987998659,false,project setting
+Exposed tip width,ICH,warburg_overlap,,ohm m^2 s^-1/2,0.6991415074450974,0.2330471691483658,2.097424522335292,false,project setting
+Exposed tip width,ICH,rt_tip,,ohm m^2,7.311047739608861e-05,1e-09,10000.0,false,project setting
+Exposed tip width,ICH,qt_tip,,S s^n/m^2,0.023245612584504676,1e-10,10000000.0,false,project setting
+Exposed tip width,ICH,nt_tip,,dimensionless,0.9999999992192816,0.05,1.0,false,project setting
+Exposed tip width,ICH,warburg_tip,,ohm m^2 s^-1/2,4.6916708223088935e-05,1e-10,1000000.0,false,project setting
+Exposed tip width,ICH,Rs,Device1,ohm,276608.779077168,1e-06,100000000.0,false,project setting
+Exposed tip width,ICH,Rs,Device2,ohm,273686.7119724806,1e-06,100000000.0,false,project setting
+Exposed tip width,ICH,Rs,Device3,ohm,272356.6651721937,1e-06,100000000.0,false,project setting
+Exposed tip width,ICH,Rs,Device4,ohm,278764.586338728,1e-06,100000000.0,false,project setting
 Exposed tip width,ap-DCH,rho_i,,ohm m,,1e-06,100000.0,false,not archived for selected candidate
 Exposed tip width,ap-DCH,rct_overlap,,ohm m^2,,1e-09,10000.0,false,not archived for selected candidate
 Exposed tip width,ap-DCH,cdl_overlap,,F/m^2,,1e-08,1000.0,false,not archived for selected candidate

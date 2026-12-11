@@ -230,14 +230,14 @@
         "bulk_polarization_reference_axial_m_inv": 1000000.0
       },
       "parameters": {
-        "rho_i": 1.0000005679317356e-06,
-        "rct_overlap": 0.17947701100119517,
-        "cdl_overlap": 0.00025378976160050264,
-        "warburg_overlap": 0.8418923887474773,
-        "rt_tip": 3.219949087940903e-05,
-        "qt_tip": 0.30013057495922435,
-        "nt_tip": 0.9855836171650707,
-        "warburg_tip": 4.883367553394777e-05
+        "rho_i": 0.4508935635686392,
+        "rct_overlap": 0.17852538551924513,
+        "cdl_overlap": 0.00020447793293328865,
+        "warburg_overlap": 0.6991415074450974,
+        "rt_tip": 7.251050076214858e-05,
+        "qt_tip": 0.1892191362736915,
+        "nt_tip": 0.9366984426502372,
+        "warburg_tip": 0.00010842692390850856
       },
       "datasets": [
         {
@@ -398,7 +398,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 1.0238420620270931e-06,
+          "series_resistance_ohm": 282835.15414583904,
           "frequency_grid": "grid_1"
         },
         {
@@ -559,7 +559,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 3.5730210881610605e-06,
+          "series_resistance_ohm": 282823.12599214405,
           "frequency_grid": "grid_1"
         },
         {
@@ -720,7 +720,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 128.8091138121456,
+          "series_resistance_ohm": 282802.03749815736,
           "frequency_grid": "grid_1"
         },
         {
@@ -881,7 +881,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 117.94232234602318,
+          "series_resistance_ohm": 282775.7450629748,
           "frequency_grid": "grid_1"
         }
       ],
@@ -897,6 +897,7 @@
           "workers": 6,
           "seed": 20260831,
           "time_limit_seconds": 0.0,
+          "resume_result": "",
           "local_time_limit_seconds": 0.0
         }
       }
@@ -2279,18 +2280,18 @@
         "bulk_polarization_reference_axial_m_inv": 1000000.0
       },
       "parameters": {
-        "rho_i": 1.0000000006250544e-06,
-        "rct_overlap": 0.06307814637314506,
-        "cdl_overlap": 0.00016666684470070353,
-        "warburg_overlap": 0.337042145610726,
-        "rt_tip": 0.0010293822843248622,
-        "qt_tip": 2205.254550324816,
-        "nt_tip": 0.8149159719223229,
-        "warburg_tip": 9.037635615705542e-10,
-        "bulk_pol_r_ref": 235660.31526090295,
-        "bulk_pol_tau_ref": 4.8540917249012245e-05,
-        "bulk_pol_geometry_exponent": 3.3373624775385218,
-        "bulk_pol_alpha": 0.8778760318832705
+        "rho_i": 0.2653601808369355,
+        "rct_overlap": 0.06411489141211132,
+        "cdl_overlap": 0.00012741317363014593,
+        "warburg_overlap": 0.23304716918222537,
+        "rt_tip": 0.00031710822236429264,
+        "qt_tip": 929.5333058216937,
+        "nt_tip": 0.9999999935452475,
+        "warburg_tip": 0.0006103693698042345,
+        "bulk_pol_r_ref": 517369.17477735865,
+        "bulk_pol_tau_ref": 3.3567642554558076e-05,
+        "bulk_pol_geometry_exponent": 2.7676527260672525,
+        "bulk_pol_alpha": 0.7863793310407424
       },
       "datasets": [
         {
@@ -2445,7 +2446,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 3392.0433796262973,
+          "series_resistance_ohm": 755096.3791458908,
           "frequency_grid": "grid_3"
         },
         {
@@ -2600,7 +2601,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 3414.9571495394025,
+          "series_resistance_ohm": 703753.079869816,
           "frequency_grid": "grid_3"
         },
         {
@@ -2755,7 +2756,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 3457.535276179136,
+          "series_resistance_ohm": 754510.9460022447,
           "frequency_grid": "grid_3"
         },
         {
@@ -2910,7 +2911,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 3380.238525357606,
+          "series_resistance_ohm": 703409.0366148162,
           "frequency_grid": "grid_3"
         }
       ],
@@ -2926,25 +2927,26 @@
           "workers": 6,
           "seed": 20260831,
           "time_limit_seconds": 0.0,
+          "resume_result": "",
           "local_time_limit_seconds": 0.0
         },
         "overlap_reference": "Reported same-material overlap fit",
         "overlap_reference_factor": 3.0,
         "overlap_reference_calibration": {
           "rct_overlap": {
-            "reference": 0.17947701100119517,
-            "lower": 0.05982567033373173,
-            "upper": 0.5384310330035855
+            "reference": 0.17852538551924513,
+            "lower": 0.059508461839748374,
+            "upper": 0.5355761565577354
           },
           "cdl_overlap": {
-            "reference": 0.00025378976160050264,
-            "lower": 8.459658720016755e-05,
-            "upper": 0.0007613692848015079
+            "reference": 0.00020447793293328865,
+            "lower": 6.815931097776288e-05,
+            "upper": 0.0006134337987998659
           },
           "warburg_overlap": {
-            "reference": 0.8418923887474773,
-            "lower": 0.2806307962491591,
-            "upper": 2.5256771662424318
+            "reference": 0.6991415074450974,
+            "lower": 0.2330471691483658,
+            "upper": 2.097424522335292
           }
         }
       }
@@ -4309,18 +4311,18 @@
         "bulk_polarization_reference_axial_m_inv": 1000000.0
       },
       "parameters": {
-        "rho_i": 1.0556038271005446e-06,
-        "rct_overlap": 0.05982567033373183,
-        "cdl_overlap": 0.0007613692844401664,
-        "warburg_overlap": 1.743549789711807,
-        "rt_tip": 0.03243608946893913,
-        "qt_tip": 26.692212658088245,
-        "nt_tip": 0.989771849385049,
-        "warburg_tip": 0.044744554370182606,
-        "bulk_pol_r_ref": 232825.6192610437,
-        "bulk_pol_tau_ref": 8.795945373306045e-07,
-        "bulk_pol_geometry_exponent": 1.8396581130333192,
-        "bulk_pol_alpha": 0.8490802458228471
+        "rho_i": 0.15422602600269508,
+        "rct_overlap": 0.0601068203512652,
+        "cdl_overlap": 0.0006134337985605174,
+        "warburg_overlap": 1.7577200066886358,
+        "rt_tip": 0.03617739459032423,
+        "qt_tip": 26.001974098357632,
+        "nt_tip": 0.9654693605456272,
+        "warburg_tip": 0.05290454831287586,
+        "bulk_pol_r_ref": 360402.14674413216,
+        "bulk_pol_tau_ref": 6.355586961072958e-07,
+        "bulk_pol_geometry_exponent": 1.7039003305815814,
+        "bulk_pol_alpha": 0.8744061679760312
       },
       "datasets": [
         {
@@ -4475,7 +4477,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 264.99417379999227,
+          "series_resistance_ohm": 580535.777318722,
           "frequency_grid": "grid_2"
         },
         {
@@ -4630,7 +4632,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 8.459918999293918e-05,
+          "series_resistance_ohm": 580740.628094551,
           "frequency_grid": "grid_2"
         },
         {
@@ -4785,7 +4787,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 14514.80576194506,
+          "series_resistance_ohm": 540132.7570438472,
           "frequency_grid": "grid_2"
         },
         {
@@ -4940,7 +4942,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 13172.300487545808,
+          "series_resistance_ohm": 539293.437937887,
           "frequency_grid": "grid_2"
         }
       ],
@@ -4956,25 +4958,26 @@
           "workers": 6,
           "seed": 20260831,
           "time_limit_seconds": 0.0,
+          "resume_result": "",
           "local_time_limit_seconds": 0.0
         },
         "overlap_reference": "Reported same-material overlap fit",
         "overlap_reference_factor": 3.0,
         "overlap_reference_calibration": {
           "rct_overlap": {
-            "reference": 0.17947701100119517,
-            "lower": 0.05982567033373173,
-            "upper": 0.5384310330035855
+            "reference": 0.17852538551924513,
+            "lower": 0.059508461839748374,
+            "upper": 0.5355761565577354
           },
           "cdl_overlap": {
-            "reference": 0.00025378976160050264,
-            "lower": 8.459658720016755e-05,
-            "upper": 0.0007613692848015079
+            "reference": 0.00020447793293328865,
+            "lower": 6.815931097776288e-05,
+            "upper": 0.0006134337987998659
           },
           "warburg_overlap": {
-            "reference": 0.8418923887474773,
-            "lower": 0.2806307962491591,
-            "upper": 2.5256771662424318
+            "reference": 0.6991415074450974,
+            "lower": 0.2330471691483658,
+            "upper": 2.097424522335292
           }
         }
       }
@@ -6342,14 +6345,14 @@
         "bulk_polarization_reference_axial_m_inv": 1000000.0
       },
       "parameters": {
-        "rho_i": 1.0000000036630454e-06,
-        "rct_overlap": 0.10453412239959033,
-        "cdl_overlap": 0.0004955098134594104,
-        "warburg_overlap": 0.5214349755643707,
-        "rt_tip": 4.324978221744482e-05,
-        "qt_tip": 0.3301844176911917,
-        "nt_tip": 0.9814361368968683,
-        "warburg_tip": 0.00015346013974043833
+        "rho_i": 0.3613724928634841,
+        "rct_overlap": 0.17052576318220308,
+        "cdl_overlap": 6.815931097776522e-05,
+        "warburg_overlap": 0.6634756435560806,
+        "rt_tip": 6.310294584170497e-05,
+        "qt_tip": 0.02785039067413137,
+        "nt_tip": 0.9999999999935221,
+        "warburg_tip": 9.712363846964652e-05
       },
       "datasets": [
         {
@@ -6510,7 +6513,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 1.000388071182904e-06,
+          "series_resistance_ohm": 232416.62966790074,
           "frequency_grid": "grid_2"
         },
         {
@@ -6671,7 +6674,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 1.0000000017242088e-06,
+          "series_resistance_ohm": 229526.9034351043,
           "frequency_grid": "grid_2"
         },
         {
@@ -6832,7 +6835,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 1.4276719613351141e-06,
+          "series_resistance_ohm": 228163.50523214057,
           "frequency_grid": "grid_2"
         },
         {
@@ -6993,7 +6996,7 @@
               ]
             }
           ],
-          "series_resistance_ohm": 1.015370429683875e-06,
+          "series_resistance_ohm": 234564.6214567576,
           "frequency_grid": "grid_2"
         }
       ],
@@ -7009,25 +7012,26 @@
           "workers": 6,
           "seed": 20260831,
           "time_limit_seconds": 0.0,
+          "resume_result": "",
           "local_time_limit_seconds": 0.0
         },
         "overlap_reference": "Reported same-material overlap fit",
         "overlap_reference_factor": 3.0,
         "overlap_reference_calibration": {
           "rct_overlap": {
-            "reference": 0.17947701100119517,
-            "lower": 0.05982567033373173,
-            "upper": 0.5384310330035855
+            "reference": 0.17852538551924513,
+            "lower": 0.059508461839748374,
+            "upper": 0.5355761565577354
           },
           "cdl_overlap": {
-            "reference": 0.00025378976160050264,
-            "lower": 8.459658720016755e-05,
-            "upper": 0.0007613692848015079
+            "reference": 0.00020447793293328865,
+            "lower": 6.815931097776288e-05,
+            "upper": 0.0006134337987998659
           },
           "warburg_overlap": {
-            "reference": 0.8418923887474773,
-            "lower": 0.2806307962491591,
-            "upper": 2.5256771662424318
+            "reference": 0.6991415074450974,
+            "lower": 0.2330471691483658,
+            "upper": 2.097424522335292
           }
         }
       }
