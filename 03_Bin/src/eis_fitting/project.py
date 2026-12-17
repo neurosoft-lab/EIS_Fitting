@@ -69,9 +69,9 @@ def validate_project(project):
         if row.get('material') not in MATERIALS or row.get('study') not in STUDIES: raise ValueError('Unsupported material or geometry study.')
         if type(row.get('training', True)) is not bool: raise ValueError('training must be Boolean.')
         if not isinstance(row.get('data_dir'), str): raise ValueError('data_dir is required.')
-        row.setdefault('training', True); row.setdefault('batch', row['id']); row.setdefault('replicate', 1)
+        row.setdefault('training', True); row.setdefault('batch', row['id']); row.setdefault('replicate', 'mean3')
         if any(c in row['batch'] for c in '/\\:') or not row['batch']: raise ValueError('Invalid measurement batch name.')
-        if row['replicate'] != 'all' and (not isinstance(row['replicate'], int) or row['replicate'] < 1): raise ValueError('replicate must be a positive integer or all.')
+        if row['replicate'] not in ('mean3', 'all') and (not isinstance(row['replicate'], int) or row['replicate'] < 1): raise ValueError('replicate must be mean3, a positive integer or all.')
         if len(row.get('geometry', [])) != 8: raise ValueError(f"{row['id']} must contain eight channel geometries.")
         for g in row['geometry']: validate_geometry(g)
 
@@ -99,13 +99,36 @@ def read_spectrum(path):
     if (abs(z)==0).any(): raise ValueError(f'Zero-impedance observation: {path}')
     return a[:,0], z
 
+def read_channel(folder, channel, selection='mean3', saved=False):
+    folder = Path(folder)
+    scans = (1, 2, 3) if selection == 'mean3' and not saved else (selection,)
+    sources = []
+    spectra = []
+    frequencies = None
+    for scan in scans:
+        path = folder / f'ch{channel}-{scan}.txt'
+        if not path.is_file():
+            raise FileNotFoundError(f'Missing scan for CH{channel}: {path}')
+        digest = sha(path)
+        f, z = read_spectrum(path)
+        if frequencies is None:
+            frequencies = f
+        elif not np.array_equal(frequencies, f):
+            raise ValueError(f'Frequency grid differs between scans for CH{channel}: {path}')
+        spectra.append(z)
+        sources.append(dict(replicate=scan, path=str(path.resolve()), sha256=digest))
+    observed = np.mean(spectra, axis=0) if len(spectra) > 1 else spectra[0]
+    if not np.isfinite(observed).all() or (observed == 0).any():
+        raise ValueError(f'Invalid complex impedance for CH{channel} in {folder}')
+    return frequencies, observed, sources
+
 @dataclass
 class Trace:
     dataset: str
     material: str
     batch: str
     channel: int
-    replicate: int
+    replicate: int | str
     geometry: dict
     frequency: np.ndarray
     z: np.ndarray
@@ -120,25 +143,32 @@ def load_traces(project, training=True):
         if row['training'] != training: continue
         folder = Path(row['data_dir'])
         if not folder.is_dir(): raise ValueError(f'Data folder does not exist: {folder}')
-        files = []
-        for path in folder.glob('*.txt'):
-            match = re.fullmatch(r'ch([1-8])-(\d+)\.txt', path.name, flags=re.I)
-            if match and (row['replicate']=='all' or int(match[2])==row['replicate']):
-                files.append((int(match[1]), int(match[2]), path))
-        if {x[0] for x in files} != set(range(1,9)): raise ValueError(f"{row['id']} is missing one or more CH1-CH8 files.")
         local = []
-        for ch, rep, path in sorted(files):
-            digest = sha(path); f, z = read_spectrum(path); g = row['geometry'][ch-1]
-            record = dict(dataset=row['id'], material=row['material'], channel=ch, replicate=rep,
-                          path=str(path.resolve()), sha256=digest, frequency_points=len(f), training=training)
-            manifest.append(record)
-
-
-            key = (digest, row['material'], json.dumps(g, sort_keys=True))
-            if key in seen:
-                duplicates.append(dict(**record, duplicate_of=seen[key])); continue
-            seen[key] = str(path)
-            local.append(Trace(row['id'], row['material'], row['batch'], ch, rep, g, f, z, str(path), digest))
+        for ch in range(1, 9):
+            selection = row['replicate']
+            if selection == 'all':
+                scans = sorted(int(m[1]) for path in folder.glob('*.txt')
+                               if (m := re.fullmatch(fr'ch{ch}-(\d+)\.txt', path.name, flags=re.I)))
+                if not scans:
+                    raise ValueError(f"{row['id']} is missing CH{ch} spectra.")
+            else:
+                scans = (selection,)
+            for rep in scans:
+                f, z, sources = read_channel(folder, ch, rep, row.get('saved_observation', False))
+                g = row['geometry'][ch-1]
+                for source in sources:
+                    record = dict(dataset=row['id'], material=row['material'], channel=ch,
+                                  **source, frequency_points=len(f), training=training)
+                    manifest.append(record)
+                digest = sources[0]['sha256'] if len(sources) == 1 else hashlib.sha256(
+                    ''.join(s['sha256'] for s in sources).encode('ascii')).hexdigest()
+                key = (digest, row['material'], json.dumps(g, sort_keys=True))
+                source_name = ', '.join(s['path'] for s in sources)
+                if key in seen:
+                    duplicates.append(dict(**record, duplicate_of=seen[key]))
+                    continue
+                seen[key] = source_name
+                local.append(Trace(row['id'], row['material'], row['batch'], ch, rep, g, f, z, source_name, digest))
         for tr in local: tr.balance = 1/math.sqrt(max(len(local),1)*len(tr.frequency))
         traces += local
     return traces, manifest, duplicates
@@ -417,6 +447,10 @@ def export(project, problem, x, out, manifest, duplicates, info, log=print):
 def execute_project(project, log=print, cancel=None):
     pause_checkpoint(cancel)
     project=validate_project(project)
+    for dataset in project['datasets']:
+        if dataset['replicate'] != 'mean3' and project['search'].get('resume_result'):
+            raise ValueError('This checkpoint used individual scans. Start a new fit to use three-scan means.')
+        dataset['replicate'] = 'mean3'
     traces,manifest,duplicates=load_traces(project,True)
     if not traces: raise ValueError('Select at least one training dataset.')
     reference={}; ref_manifest=[]

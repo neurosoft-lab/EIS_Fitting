@@ -3,8 +3,8 @@ EIS FITTING
 EIS Fitting analyses geometry-resolved electrochemical impedance spectra for
 DCH, ap-DCH, and ICH. Four geometry series are supported: hydrogel–Au overlap
 length, hydrogel length, normalized hydrogel interconnect area, and exposed
-tip width. A material–geometry fit uses the first scan from eight channels
-on each of four independent devices. Material parameters are shared within
+tip width. A material–geometry fit uses a frequency-wise complex mean of three scans per channel
+for eight channels on each of four independent devices. Material parameters are shared within
 a fit and series resistance is device-specific.
 
 GETTING STARTED
@@ -24,9 +24,9 @@ spectra, and run a single fit or the selected rows of a batch. The standard
 workflow fits Overlap first, then uses the same-material Overlap reference
 in the fixed-then-bounded workflow for the other geometry series.
 
-Place the replicate-1 text exports under:
+Place the three technical scans for each channel under:
 
-    01_Data/<study>/<material>/Device1/Rawdata_txt/ch1-1.txt
+    01_Data/<study>/<material>/Device1/Rawdata_txt/ch1-{1,2,3}.txt
 
 Repeat for devices 1–4 and channels 1–8. Study folders are 1_Overlap,
 2_Length, 3_Normalized interconnect area, and 4_Width. Material folders are
