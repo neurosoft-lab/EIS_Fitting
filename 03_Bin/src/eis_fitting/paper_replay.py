@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from .v2 import unified
-from .v2.project import read_spectrum
+from .v2.project import read_channel
 
 STUDIES = {
     "1_Overlap": ("Overlap",),
@@ -93,23 +93,22 @@ def read_frequencies(path):
     return np.sort(frequencies)
 
 
-def observation_path(data_root, group, dataset, channel):
-    """Resolve a replicate using the public directory convention or common aliases."""
+def observation_folder(data_root, group, dataset):
+    """Resolve the device directory using the public convention or common aliases."""
     aliases = {
         "3_Normalized interconnect area": ("3_Angle",),
         "ap-DCH": ("DCH (untreated)", "Untreated DCH"),
     }
-    filename = f"ch{channel}-{dataset['replicate']}.txt"
     names = (group["study"], *aliases.get(group["study"], ()))
     materials = (group["material"], *aliases.get(group["material"], ()))
     paths = [
-        data_root / study / material / dataset["device"] / "Rawdata_txt" / filename
+        data_root / study / material / dataset["device"] / "Rawdata_txt"
         for study in names for material in materials
     ]
-    for file in paths:
-        if file.is_file():
-            return file
-    raise FileNotFoundError(f"Missing source spectrum: {paths[0]}")
+    for folder in paths:
+        if folder.is_dir():
+            return folder
+    raise FileNotFoundError(f"Missing device data folder: {paths[0]}")
 
 
 def relative_squared_error(prediction, observed):
@@ -159,8 +158,8 @@ def main(app, argv=None):
             for channel in range(1, len(dataset["geometry"]) + 1):
                 frequencies, observed = None, None
                 if args.data_root:
-                    source = observation_path(args.data_root, group, dataset, channel)
-                    frequencies, observed = read_spectrum(source)
+                    folder = observation_folder(args.data_root, group, dataset)
+                    frequencies, observed, _ = read_channel(folder, channel, dataset["replicate"])
                 elif grid is not None:
                     frequencies = grid
                 else:

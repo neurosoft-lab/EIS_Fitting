@@ -56,7 +56,7 @@ def plot_group(folder, curves, title, prediction=False, control=None):
         if not choices:
             ab[row,col].set_title(f'CH{ch} unavailable');ax.set_title(f'CH{ch} unavailable');continue
         _,rep,f,z,obs=sorted(choices,key=lambda a:a[1])[0]
-        bode(ab[row,col],ab[row+1,col],f,z,obs);ab[row,col].set_title(f'CH{ch} / rep{rep}')
+        bode(ab[row,col],ab[row+1,col],f,z,obs);ab[row,col].set_title((f'CH{ch} / three-scan mean' if rep == 'mean3' else f'CH{ch} / rep{rep}'))
         nyq(ax,z,obs);ax.set_title(f'CH{ch}')
         fig,axes=plt.subplots(2,1,figsize=(8,7),sharex=True,layout='constrained');bode(*axes,f,z,obs)
         fig.suptitle(f'{title} CH{ch} | {label}\nBlue: observed; orange: model');fig.savefig(individual/f'CH{ch:02}_Bode.png');plt.close(fig)
@@ -200,7 +200,7 @@ def export_project_results(project, problem, x, out, manifest, duplicates, info,
     maxmesh=max((r['max_relative_change_percent'] for r in meshcheck),default=0)
     notes=['Model: geometry-resolved mixed-conduction network',f'Created: {timestamp()}',f'Termination: {info["termination"]}',
         'Objective: sum of per-device mean relative complex squared errors; independent devices have equal weight.',
-        'The default fit uses replicate 1 from each of four independent devices; repeated scans are technical quality-control measurements, not independent n.',
+        'The default fit uses the complex mean of three technical scans per device and channel across four independent devices.',
         'Material parameters are joint estimates shared across devices; measurement Rs is device-specific. Parameter uncertainty requires device-level resampling or independent-device fits.',
         'Relative complex RMS = 100*sqrt(mean(abs(Zfit-Zobs)^2/abs(Zobs)^2)); phase and band errors also exported.',
         'Boundary hits: '+(', '.join(hits) or 'none'),f'Numerically weak directions: {identifiability["weak_directions"]}',
@@ -224,7 +224,7 @@ def export_project_results(project, problem, x, out, manifest, duplicates, info,
         files={name:sha(out/name) for name in paths},target_observations_used_for_fitting=False))
 
 def predict_result(result_folder, output_root=None, compare=False, log=print):
-    from .project import load_project, write_json, sha, timestamp, read_spectrum
+    from .project import load_project, write_json, sha, timestamp, read_channel
     root=Path(result_folder);project=load_project(root/'project.json')
     lock=json.loads((root/'prediction_lock.json').read_text(encoding='utf-8'))
     if lock['model_id']!=MODEL_ID:raise ValueError('Locked model mismatch.')
@@ -255,12 +255,11 @@ def predict_result(result_folder, output_root=None, compare=False, log=print):
         for ch,g in enumerate(row['geometry'],1):
             obs=None;ff=f
             if compare:
-                if row['replicate']=='all':raise ValueError('Prediction validation requires one explicit replicate.')
-                path=Path(row['data_dir'])/f'ch{ch}-{row["replicate"]}.txt'
-                digest=sha(path);ff,obs=read_spectrum(path);manifest.append(dict(path=str(path),sha256=digest))
+                ff,obs,sources=read_channel(row['data_dir'],ch,'mean3',row.get('saved_observation',False))
+                manifest.extend(sources)
             z,_=spectrum(row['material'],parameters[row['material']],g,ff,project['options'],rs)
             frame(ff,z,obs).to_csv(dest/f'ch{ch}_comparison.txt',sep='\t',index=False)
-            curves.append((ch,1,ff,z,obs))
+            curves.append((ch,'mean3',ff,z,obs))
             if obs is not None:metrics_rows.append(dict(dataset=row['id'],channel=ch,**metrics(z,obs)))
         plot_group(dest,curves,row['id'],prediction=True);log(f'Exported locked prediction for {row["id"]}.')
     pd.DataFrame(metrics_rows).to_csv(out/'validation_metrics.csv',index=False)

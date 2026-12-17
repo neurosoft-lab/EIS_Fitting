@@ -6,7 +6,7 @@
       "study": "Overlap",
       "training": true,
       "batch": "Overlap_DCH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -169,7 +169,7 @@
       "study": "Overlap",
       "training": true,
       "batch": "Overlap_ap-DCH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -332,7 +332,7 @@
       "study": "Overlap",
       "training": true,
       "batch": "Overlap_ICH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -495,7 +495,7 @@
       "study": "Length",
       "training": true,
       "batch": "Length_DCH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -652,7 +652,7 @@
       "study": "Length",
       "training": true,
       "batch": "Length_ap-DCH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -809,7 +809,7 @@
       "study": "Length",
       "training": true,
       "batch": "Length_ICH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -966,7 +966,7 @@
       "study": "Normalized interconnect area",
       "training": true,
       "batch": "Normalized_interconnect_area_DCH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -1123,7 +1123,7 @@
       "study": "Normalized interconnect area",
       "training": true,
       "batch": "Normalized_interconnect_area_ap-DCH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -1280,7 +1280,7 @@
       "study": "Normalized interconnect area",
       "training": true,
       "batch": "Normalized_interconnect_area_ICH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -1437,7 +1437,7 @@
       "study": "Width",
       "training": true,
       "batch": "Width_DCH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -1600,7 +1600,7 @@
       "study": "Width",
       "training": true,
       "batch": "Width_ap-DCH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {
@@ -1763,7 +1763,7 @@
       "study": "Width",
       "training": true,
       "batch": "Width_ICH",
-      "replicate": 1,
+      "replicate": "mean3",
       "data_dir": "",
       "geometry": [
         {

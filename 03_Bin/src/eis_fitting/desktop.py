@@ -7,9 +7,9 @@ import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolbar2Tk
 from .studio import (DISPLAY, MATERIALS, STUDIES, STUDY_LABELS, PARAM_LABELS,
-    app_data_root, group_path, make_project, geometry_layout, read_bundle,
+    app_data_root, group_path, make_project, geometry_layout, read_bundle, replay_measurements,
     result_quality, run_study, default_reference, register_reference)
-from .project import read_spectrum
+from .project import read_channel
 from .run_control import RunControl
 from .unified import MODEL_ID
 
@@ -36,11 +36,22 @@ class Preview(ttk.Frame):
             canvas.get_tk_widget().pack(fill='both',expand=True); NavigationToolbar2Tk(canvas,frame).update()
             self.plots.append((figure,canvas))
         self.book.bind('<<NotebookTabChanged>>',lambda _e:self.draw())
-    def load(self, result):
+    def load(self, result, app):
         bundle=read_bundle(result); quality=result_quality(result)
+        row = bundle['row']
+        if all(dataset.get('replicate') == 'mean3' for dataset in bundle['rows']):
+            curves = bundle['curves']
+            device_errors = {}
+            for dataset in bundle['rows']:
+                errors = [np.abs((c['fit'] - c['obs']) / c['obs'])**2 for c in curves if c['dataset'] == dataset['id']]
+                device_errors[dataset['id']] = 100 * np.sqrt(np.mean(np.concatenate(errors)))
+        else:
+            folder = group_path(app_data_root(app), row['study'], row['material'])
+            curves, device_errors = replay_measurements(bundle, folder)
+        mean_rms = np.mean(list(device_errors.values()))
         status='pass' if quality['mesh_passed'] else 'review'
-        self.title.set(f"{bundle['row']['id']} | RMS {quality['RMS_percent']:.2f}% | mesh {quality['mesh_max_percent']:.3g}% ({status})")
-        self.curves=bundle['curves']; self.draw()
+        self.title.set(f"{bundle['row']['id']} | three-scan mean, RMS {mean_rms:.2f}% | mesh {quality['mesh_max_percent']:.3g}% ({status})")
+        self.curves=curves; self.draw()
     def draw(self):
         if not self.curves:return
         kind=self.book.index('current'); figure,canvas=self.plots[kind]; figure.clear()
@@ -168,7 +179,7 @@ class App(tk.Tk):
             project=make_project(self.app,self.study.get(),self.material_key(),self.data.get())
             for row in project['datasets']:
                 for ch in range(1,9):
-                    path=Path(row['data_dir'])/f'ch{ch}-1.txt'; f,z=read_spectrum(path)
+                    f,z,_=read_channel(row['data_dir'],ch)
                     curves.append(dict(dataset=row['id'],device=row.get('device',row['id']),channel=ch,frequency=f,obs=z,fit=None))
             self.preview.curves=curves; self.preview.title.set(f'{self.study.get()} | {self.material.get()} | observed data'); self.preview.draw(); self.book.select(self.preview)
         except Exception as exc:messagebox.showerror('Data preview',str(exc))
@@ -236,7 +247,7 @@ class App(tk.Tk):
         if self.control.is_paused():self.control.resume();self.pause_button.configure(text='Pause');self.status.set('Running')
         else:self.control.pause();self.pause_button.configure(text='Resume');self.status.set('Pausing at a safe checkpoint')
     def show_result(self,path):
-        try:self.preview.load(path);self.last_result=Path(path);self.book.select(self.preview)
+        try:self.preview.load(path,self.app);self.last_result=Path(path);self.book.select(self.preview)
         except Exception as exc:messagebox.showerror('Cannot open result',str(exc))
     def open_result(self):
         path=filedialog.askdirectory(title='Select a completed result package')

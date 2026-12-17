@@ -30,8 +30,8 @@ def manifest_key(x):
 
 def matched(root,project,records):
     old=S.read(root/'project.json')
-    return (old['options']==project['options'] and [(r['id'],r['geometry']) for r in old['datasets']]==
-            [(r['id'],r['geometry']) for r in project['datasets']] and
+    return (old['options']==project['options'] and [(r['id'],r['geometry'],r.get('replicate',1),r.get('saved_observation',False)) for r in old['datasets']]==
+            [(r['id'],r['geometry'],r.get('replicate',1),r.get('saved_observation',False)) for r in project['datasets']] and
             sorted(map(manifest_key,S.read(root/'input_manifest.json')))==sorted(map(manifest_key,records)))
 
 def historical_timing(fitting,project,records):

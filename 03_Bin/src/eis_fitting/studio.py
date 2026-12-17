@@ -5,7 +5,7 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 from .unified import MODEL_ID,SPECS,spectrum
-from .project import DEFAULT_OPTIONS,DEFAULT_SEARCH,execute_project,validate_project,Layout,Trace,sha,write_json
+from .project import DEFAULT_OPTIONS,DEFAULT_SEARCH,execute_project,validate_project,Layout,Trace,sha,write_json,read_channel
 from .project_results import metrics
 from .run_control import pause_checkpoint
 
@@ -115,7 +115,7 @@ def make_project(app,study,material,data_root=None,require_data=True):
     for device,folder in device_data_dirs(app,study,material,data_root,require_data):
         row=copy.deepcopy(template)
         row.update(id=f'{template["id"]}_{device}',batch=f'{template["id"]}_{device}',
-                   training=True,replicate=1,data_dir=str(folder.resolve()),device=device)
+                   training=True,replicate='mean3',data_dir=str(folder.resolve()),device=device)
         datasets.append(row)
     options=copy.deepcopy(DEFAULT_OPTIONS);options['mesh_step_um']=25. if study=='Width' else 100.
 
@@ -151,7 +151,7 @@ def read_bundle(folder):
     row=rows[0];curves=[]
     for dataset in rows:
       for ch in range(1,9):
-        rep=int(dataset.get('replicate',1))
+        rep=dataset.get('replicate',1)
         source=root/'datasets'/dataset['id']/'fitted_curves'/f'ch{ch}-{rep}_fitted.csv'
         if not source.exists():raise ValueError(f'Saved observations are missing for {dataset["id"]} CH{ch}.')
         table=pd.read_csv(source).sort_values('Frequency_Hz')
@@ -187,29 +187,64 @@ def replay_bundle(bundle):
         errors.append(float(np.max(abs(z-curve['fit'])/np.maximum(abs(curve['fit']),1e-30))))
     return max(errors)
 
+def replay_measurements(bundle, data_root):
+    project = bundle['project']
+    curves = []
+    device_errors = {}
+    for row in bundle['rows']:
+        device = row.get('device', row['id'])
+        folder = Path(data_root) / device / 'Rawdata_txt'
+        if not folder.is_dir() and len(bundle['rows']) == 1:
+            folder = Path(data_root) / 'Rawdata_txt'
+        material = row['material']
+        parameters = bundle['saved']['material_values'][material]
+        rs = bundle['saved']['values'][f"measurement/{row['batch']}/Rs"]
+        residuals = []
+        for ch, geometry in enumerate(row['geometry'], 1):
+            f, obs, _ = read_channel(folder, ch)
+            fit, _ = spectrum(material, parameters, geometry, f, project['options'], rs)
+            residuals.append(np.abs((fit - obs) / obs)**2)
+            curves.append(dict(dataset=row['id'], device=device, channel=ch, frequency=f, obs=obs, fit=fit))
+        device_errors[device] = float(100 * np.sqrt(np.mean(np.concatenate(residuals))))
+    return curves, device_errors
+
+
 def snapshot_bundle(bundle,dest):
     dest=Path(dest);dest.mkdir(parents=True,exist_ok=False);manifest=[];folders={}
+    rows = {r['id']: r for r in bundle['rows']}
     for c in bundle['curves']:
         dataset=c.get('dataset',bundle['row']['id'])
+        row = rows[dataset]
+        f, obs = c['frequency'], c['obs']
+        sources = None
+        if c['replicate'] != 'mean3':
+            folder = Path(row['data_dir'])
+            if not folder.is_dir():
+                folder = next((parent.parent / row['device'] / 'Rawdata_txt' for parent in bundle['root'].parents
+                               if parent.name.lower() == 'fitting' and 'device' in row), folder)
+            f, obs, sources = read_channel(folder,c['channel'])
+            archived_f, archived_z, _ = read_channel(folder,c['channel'],c['replicate'])
+            if not np.array_equal(archived_f,c['frequency']) or not np.allclose(archived_z,c['obs'],rtol=1e-10,atol=1e-10):
+                raise ValueError(f"Archived scan does not match {dataset} CH{c['channel']} in {folder}")
         folder=dest/dataset;folder.mkdir(exist_ok=True);folders[dataset]=folder
-        out=folder/f'ch{c["channel"]}-{c.get("replicate",1)}.txt'
-        pd.DataFrame({'Frequency_Hz':c['frequency'],'Re_Ohm':c['obs'].real,'minusIm_Ohm':-c['obs'].imag}).to_csv(out,sep='\t',index=False)
-        manifest.append(dict(dataset=dataset,channel=c['channel'],source=c['source'],source_sha256=c['sha256'],snapshot_sha256=sha(out)))
-    write_json(dest/'snapshot_provenance.json',dict(kind='saved_result_observations_NOT_current_Device',source_result=str(bundle['root']),files=manifest))
+        out=folder/f'ch{c["channel"]}-mean3.txt'
+        pd.DataFrame({'Frequency_Hz':f,'Re_Ohm':obs.real,'minusIm_Ohm':-obs.imag}).to_csv(out,sep='\t',index=False)
+        manifest.append(dict(dataset=dataset,channel=c['channel'],source=c['source'],source_sha256=c['sha256'],snapshot_sha256=sha(out),technical_sources=sources))
+    write_json(dest/'snapshot_provenance.json',dict(kind='three_scan_mean_for_refit',source_result=str(bundle['root']),files=manifest))
     return folders
 
 def refit_project(bundle,output_root,search=None):
     p=copy.deepcopy(bundle['project']);p['datasets']=[copy.deepcopy(r) for r in bundle.get('rows',[bundle['row']])]
     root=Path(output_root);root.mkdir(parents=True,exist_ok=True)
     snaps=snapshot_bundle(bundle,root/('_saved_observations_'+stamp()))
-    for row in p['datasets']:row.update(data_dir=str(snaps[row['id']]),training=True,replicate=1)
+    for row in p['datasets']:row.update(data_dir=str(snaps[row['id']]),training=True,replicate='mean3',saved_observation=True)
     p['output_root']=str(root);p['reference_result']='';p['reference_mode']='seed';p['initial_candidates']=[]
     p['search']=copy.deepcopy(DEFAULT_SEARCH)|(search or {})
     for key,value in bundle['saved']['values'].items():
         item=p.setdefault('parameters',{}).setdefault(key,{})
         item['value']=value
         item['fixed']=key in bundle['fixed_keys']
-    p['seed_provenance']=dict(source=str(bundle['root']),type='explicit_previous_fit_initial_guess',observations='saved_result_columns')
+    p['seed_provenance']=dict(source=str(bundle['root']),type='explicit_previous_fit_initial_guess',observations='three_scan_mean_snapshot')
     return validate_project(p)
 
 def runtime_info():
@@ -229,7 +264,7 @@ def _run_manifest(project,parent,policy,reference,factor,status='running',**extr
     payload=dict(schema='eis-fitting-run',status=status,run_folder=parent.name,
         study=row['study'],study_folder=STUDIES[row['study']],material=row['material'],material_folder=DISPLAY[row['material']],
         dataset_ids=[r['id'] for r in project['datasets']],data_dirs=[r.get('data_dir','') for r in project['datasets']],
-        replicate=row.get('replicate',1),independent_devices=len(project['datasets']),channels='ch1-1 through ch8-1 per device',
+        replicate=row.get('replicate',1),independent_devices=len(project['datasets']),channels='ch1 through ch8 per device',
         model_id=project.get('model_id',MODEL_ID),reference_policy=policy,reference_result=str(reference or ''),
         reference_factor=float(factor),options=copy.deepcopy(project.get('options',{})),search=copy.deepcopy(project.get('search',{})),
         started_at=extra.pop('started_at',datetime.now().isoformat(timespec='seconds')))
@@ -275,7 +310,7 @@ def run_study(project,policy='auto',reference='',factor=3.,log=print,cancel=None
     try:
         if saved_bundle is not None:
             snaps=snapshot_bundle(saved_bundle,parent/'saved_observations')
-            for row in p['datasets']:row.update(data_dir=str(snaps[row['id']]),training=True,replicate=1)
+            for row in p['datasets']:row.update(data_dir=str(snaps[row['id']]),training=True,replicate='mean3',saved_observation=True)
             manifest['saved_observation_source']=str(saved_bundle['root'])
             write_json(parent/'run_manifest.json',manifest)
         if policy=='none':
